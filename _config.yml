@@ -116,6 +116,8 @@ all_minifier: true
 pandoc:
   args:
     - --math-method=mathjax
+    # The theme adds image captions itself, so stop pandoc from adding a second one
+    - --from=markdown-implicit_figures
 
 mathjax:
   tags: ams # or 'ams' or 'all'
