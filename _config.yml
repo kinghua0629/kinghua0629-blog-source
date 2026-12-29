@@ -112,6 +112,13 @@ deploy:
 
 all_minifier: true
 
+# pandoc 3.11+ outputs MathML by default, which hexo-filter-mathjax cannot process
+pandoc:
+  args:
+    - --math-method=mathjax
+    # The theme adds image captions itself, so stop pandoc from adding a second one
+    - --from=markdown-implicit_figures
+
 mathjax:
   tags: ams # or 'ams' or 'all'
   single_dollars: true # enable single dollar signs as in-line math delimiters
